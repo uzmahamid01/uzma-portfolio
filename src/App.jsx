@@ -813,9 +813,8 @@ function Talk() {
       </h2>
       <ul className="talk-links">
         <li><a href={LINKS.email}>email</a></li>
-        <li><a href={LINKS.calendly} target="_blank" rel="noreferrer">schedule a call</a></li>
+        <li><a href={LINKS.topmate} target="_blank" rel="noreferrer">schedule a call</a></li>
         <li><a href={LINKS.github} target="_blank" rel="noreferrer">github</a></li>
-        <li><a href={LINKS.resume} target="_blank" rel="noreferrer">resume</a></li>
       </ul>
       <footer className="foot">
         <div className="foot-left">

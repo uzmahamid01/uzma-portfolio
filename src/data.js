@@ -1,11 +1,10 @@
 // All copy lives here so the layout files stay about layout.
 
 export const LINKS = {
-  email: 'mailto:uzmah@stanford.edu',
+  email: 'mailto:hamiduzma12@gmail.com',
   linkedin: 'https://linkedin.com/in/uzmah',
   github: 'https://github.com/uzmahamid01',
-  resume: '/media/MasterResumeUHM.pdf',
-  calendly: 'https://calendly.com/uzma_hamid-tamu/30min',
+  topmate: 'https://topmate.io/uzma_hamid',
 };
 
 // Section 1: things i like & own, scattered around a centred heading.
