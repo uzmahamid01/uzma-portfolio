@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 // - On load she warms up by painting a little cat.
 // Two-link inverse kinematics solves her shoulder and elbow every frame.
 
-const HELLO = 'draw anything in pencil · she’ll paint it back ✎';
+const HELLO = 'draw anything in pencil · she’ll paint it back ✎ · drawings are saved';
 const PIGMENTS = ['#4f78c9', '#6b9e8f', '#8f7bc4', '#d0849a', '#c99a4f'];
 
 // ---- geometry helpers ------------------------------------------------------
@@ -121,6 +121,20 @@ export default function RobotArm() {
     let learned = 0, firstScore = null, strokeNo = 0;
     let warmTimer = 0;
 
+    // keep a copy of the visitor's pencil strokes and save them (api/drawing.js)
+    // a few seconds after they stop drawing, when they clear, or when they leave
+    const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    let drawing = { id: newId(), strokes: [] }, dirty = false, saveTimer = 0;
+    const save = () => {
+      clearTimeout(saveTimer);
+      if (!dirty || !drawing.strokes.length) return;
+      dirty = false;
+      const r = svg.getBoundingClientRect();
+      const body = JSON.stringify({ id: drawing.id, w: Math.round(r.width), h: Math.round(r.height), strokes: drawing.strokes });
+      fetch('/api/drawing', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60000 }).catch(() => {});
+    };
+    const onHide = () => { if (document.visibilityState === 'hidden') save(); };
+
     const local = (e) => {
       const r = svg.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
@@ -158,8 +172,13 @@ export default function RobotArm() {
     };
     const onUp = () => {
       if (!live) return;
-      if (live.pts.length > 2) queue.push({ intent: live.pts, el: live.el });
-      else live.el.remove();
+      if (live.pts.length > 2) {
+        queue.push({ intent: live.pts, el: live.el });
+        drawing.strokes.push(live.pts.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]));
+        dirty = true;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 5000);
+      } else live.el.remove();
       live = null;
     };
 
@@ -259,6 +278,8 @@ export default function RobotArm() {
 
     const onClear = () => {
       clearTimeout(warmTimer);
+      save();
+      drawing = { id: newId(), strokes: [] };
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -375,10 +396,13 @@ export default function RobotArm() {
     addEventListener('pointermove', onMove, { passive: true });
     addEventListener('pointerup', onUp);
     addEventListener('clear-drawing', onClear);
+    document.addEventListener('visibilitychange', onHide);
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(warmTimer);
+      save();
+      document.removeEventListener('visibilitychange', onHide);
       removeEventListener('resize', fit);
       panel.removeEventListener('pointerdown', onDown);
       removeEventListener('pointermove', onMove);
