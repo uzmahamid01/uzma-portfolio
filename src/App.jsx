@@ -377,7 +377,7 @@ function Hero() {
       </h1>
       <div className="hero-side">
         <p>
-          hi, i’m <strong>uzma hamid</strong>. engineer, founder, researcher, and builder of things. kashmiri, based in san
+          hi, i’m <strong>uzma hamid</strong>. engineer, researcher, and builder of things. kashmiri, based in san
           francisco.
         </p>
         <div className="btns">
@@ -819,7 +819,9 @@ function Talk() {
       <footer className="foot">
         <div className="foot-left">
           <span className="mono">© 2026 uzma hamid</span>
+          {/* Past versions, hidden for now:
           <PastVersions />
+          */}
         </div>
         {/* Design credit, hidden for now:
         <p className="foot-credit">

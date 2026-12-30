@@ -49,8 +49,8 @@ export const PATH = [
   { title: 'switched schools.', body: 'packed up for texas a&m. new campus, same obsession, bigger sky.', when: '2023' },
   { title: 'more research. more shipping.', body: 'a stanford research summer by day, real software engineering by night. somehow, both.', when: '2024' },
   { title: 'said yes to everything.', body: 'building, research, internships, a lot of leetcode, an ieee paper, and a cap and gown. graduated. finally.', when: '2025' },
-  { title: 'went all in.', body: 'became an ai engineer, sketched a fashion-tech company, and picked grad school. what better place than stanford?', when: '2026' },
-  { title: 'and now…', body: 'stanford, robotics, startup, and everything else i haven’t told my calendar about yet.', when: 'now' },
+  { title: 'went all in.', body: 'became an ai engineer and picked grad school. what better place than stanford?', when: '2026' },
+  { title: 'and now…', body: 'stanford, robotics, and everything else i have no idea about.', when: 'now' },
 ];
 
 export const CREDO = ['i notice bugs everywhere.', 'tell me it can’t be done.', 'build it anyway.', 'make it work for people.', 'repeat.'];
